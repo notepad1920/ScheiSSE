@@ -1,0 +1,5 @@
+[build]
+rustflags = [
+    "-C", "target-feature=-mmx,-sse,-sse2,-avx",
+    "-C", "link-args=-nostdlib -Wl,--subsystem,native:5.02 -Wl,--major-os-version,5 -Wl,--minor-os-version,2 -Wl,--entry,DriverEntry -Wl,--image-base,0x140000000 -Wl,--dynamicbase -Wl,--nxcompat -Wl,/RELEASE -lntoskrnl"
+]
