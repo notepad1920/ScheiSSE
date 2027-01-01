@@ -1,1 +1,6 @@
 *.zip
+*.sys
+source/target/
+driver/
+installer/COPYING
+installer/COPYING.LESSER

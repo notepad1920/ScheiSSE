@@ -341,6 +341,10 @@ pub unsafe extern "sysv64" fn ud_dispatch(f: &mut CpuFrame) -> bool {
     ip = ip.add(1);
     let op1 = *ip;
     ip = ip.add(1);
+    if crate::emu_sse4a::ud_dispatch_sse4a(f, &mut ip, op1, rex, has_66, has_f2, has_f3) {
+        f.rip = ip as usize as u64;
+        return true;
+    }
     if has_f3 && op1 == 0xB8 {
         let modrm = *ip;
         ip = ip.add(1);

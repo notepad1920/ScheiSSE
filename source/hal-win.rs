@@ -10,6 +10,9 @@ pub mod emu_sse41;
 #[path = "emu-sse42.rs"]
 pub mod emu_sse42;
 
+#[path = "emu-sse4a.rs"]
+pub mod emu_sse4a;
+
 #[repr(C, align(16))]
 #[derive(Copy, Clone)]
 pub union XmmReg {
@@ -235,13 +238,6 @@ pub unsafe extern "C" fn ud_stub() {
         ud_dispatch = sym emu_sse42::ud_dispatch,
         old_ud_handler = sym old_ud_handler,
     );
-}
-
-extern "system" fn run_emu(_ctx: u64) -> u64 {
-    unsafe {
-        usse_install_ud_hook();
-    }
-    0
 }
 
 #[no_mangle]
